@@ -1,0 +1,72 @@
+version: '3.8'
+
+services:
+  # Backend API
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: pg_api
+    environment:
+      NODE_ENV: production
+      PORT: 8000
+      DATABASE_PATH: /app/data/database/payment_gateway.db
+      TEST_MODE: "false"
+      TEST_PAYMENT_SUCCESS: "true"
+      TEST_PROCESSING_DELAY: "3000"
+      RANDOM_FAILURE_RATE: "0.2"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data/database:/app/data/database
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # Dashboard Frontend
+  dashboard:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: pg_dashboard
+    environment:
+      REACT_APP_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # Checkout Page Frontend
+  checkout:
+    build:
+      context: ./checkout-page
+      dockerfile: Dockerfile
+    container_name: pg_checkout
+    environment:
+      REACT_APP_API_URL: http://localhost:8000
+      REACT_APP_API_KEY: pk_test_YqZvQa7cR3kM9pL2wXnJ
+      REACT_APP_API_SECRET: sk_test_5tG8hJ2kL9mN3pQ6rS0u
+    ports:
+      - "3001:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  database_data:
