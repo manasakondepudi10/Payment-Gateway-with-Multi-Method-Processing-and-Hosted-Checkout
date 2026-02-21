@@ -1,0 +1,370 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.pg-checkout-container {
+  width: 100%;
+  max-width: 500px;
+}
+
+.pg-checkout-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  padding: 40px;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pg-checkout-card h1 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 30px;
+  font-size: 28px;
+}
+
+.pg-checkout-card h3 {
+  color: #555;
+  font-size: 16px;
+  margin: 20px 0 15px 0;
+}
+
+/* Order Summary */
+.pg-order-summary {
+  background-color: #f9f9f9;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+.pg-order-summary h3 {
+  margin-top: 0;
+  color: #667eea;
+}
+
+.pg-order-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 14px;
+}
+
+.pg-order-row span {
+  color: #666;
+}
+
+.pg-order-row strong {
+  color: #333;
+  font-size: 16px;
+}
+
+/* Selection View */
+.pg-selection-view {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.pg-method-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.pg-method-btn {
+  padding: 16px 12px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.pg-method-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+}
+
+.pg-method-btn:active {
+  transform: translateY(0);
+}
+
+/* Payment Form */
+.pg-payment-form {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.pg-form-group {
+  margin-bottom: 16px;
+}
+
+.pg-form-group label {
+  display: block;
+  margin-bottom: 6px;
+  color: #555;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.pg-form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: all 0.3s;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto';
+}
+
+.pg-form-group input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.pg-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Buttons */
+.pg-pay-button {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.3s;
+}
+
+.pg-pay-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+}
+
+.pg-pay-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.pg-back-button {
+  width: 100%;
+  padding: 12px;
+  background: #f5f5f5;
+  color: #666;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.3s;
+}
+
+.pg-back-button:hover {
+  background: #eee;
+  border-color: #ccc;
+}
+
+/* State Containers */
+.pg-state-container {
+  text-align: center;
+  padding: 40px 20px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.pg-state-container h2 {
+  margin: 15px 0;
+  color: #333;
+  font-size: 22px;
+}
+
+.pg-state-container p {
+  color: #666;
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+/* Processing State */
+.pg-processing {
+  background-color: #f0f4ff;
+}
+
+.pg-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #eee;
+  border-top-color: #667eea;
+  border-radius: 50%;
+  margin: 20px auto;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Success State */
+.pg-success {
+  background-color: #f0fff4;
+}
+
+.pg-success-icon {
+  width: 70px;
+  height: 70px;
+  background-color: #10b981;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  margin: 20px auto;
+  font-weight: bold;
+}
+
+.pg-success h2 {
+  color: #10b981;
+}
+
+.pg-payment-details {
+  background-color: #ecfdf5;
+  padding: 15px;
+  border-radius: 6px;
+  margin: 15px 0;
+  font-size: 13px;
+}
+
+.pg-payment-details p {
+  margin: 8px 0;
+  color: #155724;
+}
+
+.pg-payment-details strong {
+  color: #0d3817;
+}
+
+/* Error State */
+.pg-error {
+  background-color: #fef2f2;
+}
+
+.pg-error-icon {
+  width: 70px;
+  height: 70px;
+  background-color: #ef4444;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  margin: 20px auto;
+  font-weight: bold;
+}
+
+.pg-error h2 {
+  color: #ef4444;
+}
+
+.pg-error-message {
+  background-color: #fee2e2;
+  color: #991b1b;
+  padding: 12px;
+  border-radius: 6px;
+  margin: 15px 0 10px 0;
+  font-size: 14px;
+  border-left: 4px solid #ef4444;
+}
+
+.pg-error-actions {
+  margin-top: 15px;
+}
+
+/* Action Button */
+.pg-action-button {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.pg-action-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .pg-checkout-card {
+    padding: 25px;
+  }
+
+  .pg-checkout-card h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .pg-method-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .pg-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .pg-state-container {
+    padding: 30px 15px;
+  }
+}
